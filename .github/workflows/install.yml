@@ -59,7 +59,7 @@ jobs:
           done
           # Every pinned tool is installed at the version in the config
           eval "$(mise activate bash --shims)"
-          ! mise ls --current --missing | grep .
+          test -z "$(mise ls --current --missing)"
           jq -e '.hooks.Stop and .hooks.PostToolUse' "$HOME/.claude/settings.json" >/dev/null
           # Neovim starts without an error, and every plugin the spec names is
           # installed: a misspelt plugin fails to clone rather than to load
