@@ -1,6 +1,6 @@
 # PATH is built here rather than in config.fish because conf.d runs first:
-# fnm.fish puts its Node in front from conf.d, and anything that rebuilds or
-# reorders PATH afterwards would bury it behind brew's node.
+# mise-activate.fish puts mise's tools in front from conf.d, and anything that
+# rebuilds or reorders PATH afterwards would bury them behind brew's.
 
 # ghostty starts fish directly rather than through a login shell, so nothing has
 # run path_helper and PATH is the bare launchd default: no /usr/local/bin, no

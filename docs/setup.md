@@ -8,6 +8,7 @@ README.
 - [While it runs](#while-it-runs)
 - [After it finishes](#after-it-finishes)
 - [Machine-local files](#machine-local-files)
+- [Tool versions](#tool-versions)
 - [Shell shortcuts](#shell-shortcuts)
 
 ## Before install.sh
@@ -53,6 +54,17 @@ use the personal one; an `includeIf` in `~/.gitconfig` can send another
 organisation's repos, such as work repos, to `~/.config/git/work.gitconfig`.
 There is no default email: a repo that matches neither refuses to commit rather
 than guess one.
+
+## Tool versions
+
+Homebrew installs only its latest release, so the Brewfile holds what can float
+(git, stow, fish, tmux, Ghostty). Node, pnpm, Neovim and the CLI tools behind
+the configs are pinned in `mise/.config/mise/config.toml`, and `install.sh`
+installs exactly those versions. To upgrade one, run
+`mise use -g <tool>@<version>`: it rewrites the tracked file.
+
+A project's `.nvmrc` or `.node-version` picks its Node on `cd`, and mise
+installs that version the first time it is needed.
 
 ## Shell shortcuts
 

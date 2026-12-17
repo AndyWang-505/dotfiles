@@ -8,7 +8,7 @@ if [ "$(uname)" != Darwin ] || [ "$(uname -m)" != arm64 ]; then
 fi
 
 DOTFILES_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
-PACKAGES=(ripgrep git claude nvim tmux ghostty fish)
+PACKAGES=(ripgrep git claude nvim tmux ghostty fish mise)
 
 log() { printf '\033[1;34m==>\033[0m %s\n' "$*"; }
 skip() { printf '    %s\n' "$*"; }
@@ -40,6 +40,15 @@ log "Installing packages from Brewfile"
 # --no-upgrade so re-running does not silently bump everything already installed;
 # HOMEBREW_NO_INSTALL_CLEANUP so it does not garbage-collect other formulae.
 HOMEBREW_NO_INSTALL_CLEANUP=1 brew bundle install --no-upgrade --file="$DOTFILES_DIR/Brewfile"
+
+# -------------------------------------------------------------------- mise --
+# Read straight from the repo, since stow has not linked ~/.config/mise yet.
+# Not under try: the steps below need jq, Neovim and Node.
+export MISE_GLOBAL_CONFIG_FILE="$DOTFILES_DIR/mise/.config/mise/config.toml"
+log "Installing the pinned tools from mise/.config/mise/config.toml"
+mise install
+# Shims put the pinned tools on this script's PATH for the steps below
+eval "$(mise activate bash --shims)"
 
 # ------------------------------------------------------- machine-local files --
 # The git package carries name, aliases and the personal identity. ~/.gitconfig
@@ -170,17 +179,6 @@ else
 # Machine-local fish config. Not tracked by the dotfiles repo.
 # set -gx MY_VAR value
 EOF
-fi
-
-# ---------------------------------------------------------------------- node --
-# fnm ships no Node of its own. Without one mason cannot install the npm-backed
-# tooling the typescript, eslint and prettier extras rely on.
-if [ -n "$(fnm list | grep -v system)" ]; then
-  skip "Node already installed"
-else
-  log "Installing the LTS Node version"
-  try fnm install --lts
-  try fnm default lts-latest
 fi
 
 # ---------------------------------------------------------------------- nvim --

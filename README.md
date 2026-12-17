@@ -18,6 +18,7 @@ config is edited in place and tracked here.
 | **fish** | Shell with the [Tide](https://github.com/IlanCosman/tide) prompt and each project's Node version; `t` opens the shared tmux session, `lg` lazygit |
 | **nvim** | Neovim config based on [LazyVim](https://www.lazyvim.org/) |
 | **tmux** | `C-a` prefix, vi copy mode, and the [Claude Code workflow](#claude-code-in-tmux) |
+| **mise** | Exact versions of Node, pnpm, Neovim and the CLI tools the configs shell out to |
 | **ghostty** | Terminal: tokyonight, see-through, starts fish; `cmd` keys for the [Claude Code workflow](#claude-code-in-tmux), inside tmux |
 
 > **zsh** is intentionally not a package — it is only the login shell and gets its PATH from `/etc/paths`.
@@ -29,8 +30,8 @@ config is edited in place and tracked here.
 
 ## Install
 
-`install.sh` installs everything in the `Brewfile`, links the packages and sets
-up their plugins. Start from the built-in Terminal app, since Ghostty is one of
+`install.sh` installs everything in the `Brewfile` and the pinned versions in
+`mise/.config/mise/config.toml`, links the packages and sets up their plugins. Start from the built-in Terminal app, since Ghostty is one of
 the things it installs.
 
 1. Install the Xcode Command Line Tools. A fresh Mac has no working `git` until
