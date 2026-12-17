@@ -1,0 +1,21 @@
+# Exact versions of the tools a new machine gets from `mise install`. Homebrew
+# always installs the latest release, so everything whose version matters is
+# pinned here instead; the Brewfile keeps the rest.
+# To upgrade one: `mise use -g <tool>@<version>`, which rewrites this file.
+[tools]
+node = "24.19.0"
+pnpm = "10.4.1"
+neovim = "0.12.4"
+fzf = "0.74.1"
+ripgrep = "15.2.0"
+fd = "10.4.2"
+lazygit = "0.63.1"
+jq = "1.7.1"
+gh = "2.92.0"
+# nvim-treesitter builds its parsers with it; without it the first nvim run
+# has no highlighting until mason installs it
+tree-sitter = "0.27.2"
+
+[settings]
+# A project's .nvmrc or .node-version picks its Node
+idiomatic_version_file_enable_tools = ["node"]

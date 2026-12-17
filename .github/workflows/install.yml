@@ -16,6 +16,7 @@ on:
       - ghostty/**
       - ripgrep/**
       - claude/**
+      - mise/**
       - tmux/.config/tmux/tmux.conf
       - .github/workflows/install.yml
   workflow_dispatch:
@@ -49,12 +50,16 @@ jobs:
         run: |
           eval "$(/opt/homebrew/bin/brew shellenv)"
           for link in .config/nvim/init.lua .config/fish/config.fish .config/tmux/tmux.conf \
-            .config/ghostty/config .config/git/config .claude/CLAUDE.md .ripgreprc; do
+            .config/ghostty/config .config/git/config .claude/CLAUDE.md .ripgreprc \
+            .config/mise/config.toml; do
             case "$(realpath "$HOME/$link")" in
               "$GITHUB_WORKSPACE"/*) ;;
               *) echo "not linked into the repo: ~/$link"; exit 1 ;;
             esac
           done
+          # Every pinned tool is installed at the version in the config
+          eval "$(mise activate bash --shims)"
+          ! mise ls --current --missing | grep .
           jq -e '.hooks.Stop and .hooks.PostToolUse' "$HOME/.claude/settings.json" >/dev/null
           # Neovim starts without an error, and every plugin the spec names is
           # installed: a misspelt plugin fails to clone rather than to load
